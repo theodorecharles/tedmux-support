@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Connect to your server, open tmux sessions and get help using Tedmux on iPhone and iPad.">
+  <title>Tedmux Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fafbfb;
+      --ink: #151b1a;
+      --muted: #495652;
+      --line: #dbe2df;
+      --accent: #00694e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101313;
+        --ink: #f2f6f5;
+        --muted: #b6c2bd;
+        --line: #323b38;
+        --accent: #58e4b0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      max-width: 46rem;
+      padding: 0 clamp(1.25rem, 5vw, 3rem) 3rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header, nav, .brand { display: flex; align-items: center; flex-wrap: wrap; }
+    header {
+      justify-content: space-between;
+      gap: .25rem 1.25rem;
+      padding: .875rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { gap: .55rem; font-size: 1.18rem; font-weight: 700; letter-spacing: -.035em; }
+    .prompt {
+      padding: .36rem .43rem .46rem .26rem;
+      color: #67f1b1;
+      background: #101514;
+      border: 1px solid #34413b;
+      border-radius: .55rem;
+      font: 700 1.1rem/1 ui-monospace, monospace;
+      letter-spacing: -.1em;
+    }
+    nav { gap: 1.25rem; font-size: .95rem; font-weight: 550; }
+    nav a { padding-block: .7rem; color: var(--muted); text-decoration: none; }
+    nav [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .42em; }
+    a { color: var(--accent); text-underline-offset: .17em; }
+    a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: .15rem; }
+    h1, h2 { line-height: 1.15; text-wrap: balance; }
+    h1 { margin: clamp(2rem, 7vw, 4rem) 0 1rem; font-size: clamp(2.25rem, 7vw, 3.5rem); letter-spacing: -.05em; }
+    h2 { margin: 2rem 0 .65rem; font-size: 1.4rem; letter-spacing: -.025em; }
+    p { margin: .65rem 0; }
+    .intro { color: var(--muted); font-size: 1.18rem; }
+    strong { font-weight: 620; }
+    footer { margin-top: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .94rem; }
+    footer h2 { color: var(--ink); }
+    ol { padding-left: 1.4rem; }
+    li { padding-left: .35rem; margin-block: .8rem; }
+    li::marker, summary::marker { color: var(--accent); font-weight: 650; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 1rem 0; font-weight: 600; }
+    details p { margin: 0 0 1rem; }
+    summary:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand"><span class="prompt" aria-hidden="true">&gt;_</span>Tedmux</span>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Tedmux Support</h1>
+    <p class="intro">Tedmux opens your tmux sessions on iPhone and iPad. You’ll need a server that accepts SSH sign-in with a username and password.</p>
+
+    <h2>Connect to a server</h2>
+    <ol>
+      <li>Open <strong>Settings</strong> and tap <strong>Add Server</strong>. Enter a display name, host, SSH port, username and password. Tap <strong>Save</strong>.</li>
+      <li>Compare the fingerprint with your server’s SSH host key fingerprint. If they match, tap <strong>Trust and Connect</strong>.</li>
+      <li>Tap a session under the server in the sidebar. To start a new one, tap <strong>+</strong> beside the server name.</li>
+    </ol>
+
+    <h2>Common questions</h2>
+    <details>
+      <summary>Why can’t I connect?</summary>
+      <p>Check the host, SSH port and sign-in details. The default port is 22. Enter only the hostname or IP address in <strong>Host</strong>. For MagicDNS, connect Tailscale on your device first.</p>
+      <p>Tap the retry arrow beside the server. If the host key changed, verify the new fingerprint with the server administrator before reconnecting.</p>
+    </details>
+    <details>
+      <summary>What if Tedmux can’t find tmux?</summary>
+      <p>Choose <strong>Open Shell</strong>, then tap <strong>Install tmux</strong> for instructions. If tmux is installed, check that your SSH account can find it on its command path.</p>
+      <p>Save your work before tapping <strong>Retry tmux</strong>. This closes the temporary shell, which can’t resume after a disconnect.</p>
+    </details>
+    <details>
+      <summary>How do I type, copy and paste?</summary>
+      <p>Touch and hold inside a terminal to show the keyboard. Double-tap a word, adjust the selection and choose <strong>Copy</strong>. When the clipboard holds text or a link, <strong>Paste</strong> appears beside <strong>Hide Keyboard</strong>.</p>
+      <p>Drag vertically to scroll through tmux history. Pinch to change the text size.</p>
+    </details>
+    <details>
+      <summary>How do I keep a split layout?</summary>
+      <p>Drag a session from the sidebar to a pane’s edge. Drag the divider to resize the panes, then choose <strong>Layout → Save Preset</strong>. Look under <strong>More</strong> if the keyboard hides Layout.</p>
+      <p>Tap the preset in the sidebar to reopen the split. Tapping a session by itself opens it full screen.</p>
+    </details>
+    <details>
+      <summary>Where are my files?</summary>
+      <p>Tap the folder to browse the active pane’s working directory. Reopen <strong>Files</strong> after changing directories, or tap a file path in the terminal to preview it. Your server must support SFTP.</p>
+    </details>
+    <details>
+      <summary>Does closing a pane end the session?</summary>
+      <p><strong>Close Pane</strong> leaves tmux running on the server. To end a session for everyone connected, touch and hold its name in the sidebar and choose <strong>Terminate Session</strong>.</p>
+    </details>
+  </main>
+  <footer>
+    <h2>Contact support</h2>
+    <p>Open <strong>More → Settings → Help</strong> for the full guide, even offline.</p>
+    <p>Email <a href="mailto:tedroddy@mac.com?subject=Tedmux%20Support">tedroddy@mac.com</a> with your device model, software version and the steps to reproduce the issue. Leave out passwords, private server addresses and terminal contents.</p>
+    <p><a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+</body>
+</html>
